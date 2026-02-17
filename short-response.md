@@ -9,6 +9,7 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
   .then((response) => {
     if (!response.ok) throw Error(`Fetch failed.`);
     const readingPromise = response.json();
+    return readingPromise;
   })
   .then((data) => {
     console.log(data); // undefined!
@@ -17,7 +18,8 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
 ```
 
 **Your Answer:**
-
+Because we did not return readingPromise in the first 
+'.then', the second '.then' has no resolved value to run off of.
 
 ## Question 2: Development Servers and CORS
 
@@ -60,8 +62,23 @@ const getJoke = () => {
 ```
 
 **Your Answer:**
+```js
+async function getJoke() {
+  try {
+    const joke = await fetch(
+      "https://v2.jokeapi.dev/joke/Programming?type=twopart",
+    );
+    if (!joke.ok) {
+      throw new Error(`Fetch failed. ${joke.status}`);
+    }
 
-
+    const jokeData = await joke.json();
+    return { data: jokeData, error: null };
+  } catch (error) {
+    return { data: null, error: error };
+  }
+}
+```
 
 ## Question 5: `event.preventDefault()` and Form Handling
 
@@ -96,4 +113,13 @@ The steps below describe how to build a form that fetches Pokemon data from `htt
 - J. Create the HTML form with a name input and output elements for displaying results
 
 **Your Answer:**
-
+- J. Create the HTML form with a name input and output elements for displaying results
+- E. Add a `'submit'` event listener to the form
+- B. Call `event.preventDefault()` to stop the page from reloading
+- G. Extract the Pokemon name from the form input
+- H. Send a GET request with `fetch()` using the Pokemon name in the URL
+- C. Check `response.ok` and throw an error if the response failed
+- A. Parse the response body with `await response.json()`
+- D. Update the DOM with the Pokemon's data
+- I. Reset the form with `form.reset()`
+- F. Handle errors in the `catch` block (display an error message)
